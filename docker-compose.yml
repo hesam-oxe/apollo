@@ -1,0 +1,20 @@
+services:
+  apollo:
+    build: .
+    image: apollo:1.0.0
+    network_mode: bridge
+    read_only: true
+    cap_drop: [ALL]
+    volumes:
+      - ./apollo_results:/data/results
+    entrypoint: ["apollo"]
+    command: ["scan", "https://target.example", "--non-interactive", "--ci",
+              "--output-dir", "/data/results"]
+
+  api:
+    build: .
+    image: apollo:1.0.0
+    depends_on: []
+    ports:
+      - "127.0.0.1:8400:8400"
+    command: ["serve", "--host", "0.0.0.0", "--port", "8400"]
